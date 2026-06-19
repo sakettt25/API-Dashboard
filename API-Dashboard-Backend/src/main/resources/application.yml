@@ -1,0 +1,74 @@
+# ================================
+# Application Configuration
+# ================================
+server:
+  port: 8080
+
+spring:
+  application:
+    name: api-monitor-dashboard
+
+  # ---- R2DBC (Reactive DB for application) ----
+  r2dbc:
+    url: r2dbc:postgresql://localhost:5432/api_monitor
+    username: postgres
+    password: 12345
+
+  # ---- JDBC DataSource (for JobRunr internal storage) ----
+  datasource:
+    url: jdbc:postgresql://localhost:5432/api_monitor
+    username: postgres
+    password: postgres
+    driver-class-name: org.postgresql.Driver
+
+  # ---- Schema Initialization ----
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:schema.sql
+
+  # ---- Mail Configuration ----
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: saketsauravcse@gmail.com
+    password: hqvo mxaq cele qghk
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+
+# ================================
+# JWT Configuration
+# ================================
+jwt:
+  secret: YTJiM2M0ZDVlNmY3ZzhoOWkwajFrMmwzbTRuNW82cDdxOHI5czB0MXUydjN3NHg1eTZ6N2E4YjljMGQxZTJm
+  expiration: 86400000  # 24 hours in milliseconds
+
+# ================================
+# JobRunr Configuration
+# ================================
+org:
+  jobrunr:
+    background-job-server:
+      enabled: true
+      poll-interval-in-seconds: 5
+    dashboard:
+      enabled: true
+      port: 8000
+    database:
+      type: sql
+    miscellaneous:
+      allow-anonymous-data-usage: false
+
+# ================================
+# Logging
+# ================================
+logging:
+  level:
+    root: INFO
+    com.apimonitor: DEBUG
+    org.springframework.r2dbc: DEBUG
+    org.jobrunr: INFO

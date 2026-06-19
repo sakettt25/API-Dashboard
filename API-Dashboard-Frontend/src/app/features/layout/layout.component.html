@@ -1,0 +1,78 @@
+<div class="d-flex w-100 bg-light">
+  <!-- Sidebar -->
+  <div class="sidebar p-3 d-flex flex-column bg-white shadow-sm" style="width: 260px; z-index: 10;">
+    <div class="d-flex align-items-center mb-5 mt-2 px-2">
+      <div class="bg-dark rounded p-2 me-3 d-flex align-items-center justify-content-center" style="width: 32px; height: 32px;">
+        <i class="bi bi-activity text-white"></i>
+      </div>
+      <span class="fs-5 fw-bold text-dark tracking-tight">API Dashboard</span>
+    </div>
+    <ul class="nav nav-pills flex-column mb-auto gap-2">
+      <li class="nav-item">
+        <a routerLink="/dashboard" routerLinkActive="active" class="nav-link text-muted d-flex align-items-center px-3 py-2 fw-medium">
+          <i class="bi bi-grid-1x2 me-3 fs-5"></i> Overview
+        </a>
+      </li>
+      <li class="nav-item">
+        <a routerLink="/apis" routerLinkActive="active" class="nav-link text-muted d-flex align-items-center px-3 py-2 fw-medium">
+          <i class="bi bi-server me-3 fs-5"></i> Monitors
+        </a>
+      </li>
+    </ul>
+    <hr class="border-secondary opacity-10">
+    <div class="dropdown mt-2">
+      <a href="#" class="d-flex align-items-center text-dark text-decoration-none dropdown-toggle px-2" id="dropdownUser1" data-bs-toggle="dropdown" aria-expanded="false">
+        <div class="bg-light rounded-circle border d-flex align-items-center justify-content-center me-2" style="width: 36px; height: 36px;">
+          <i class="bi bi-person text-muted"></i>
+        </div>
+        <strong class="fw-medium">{{ authService.currentUser()?.username || authService.currentUser()?.email }}</strong>
+      </a>
+      <ul class="dropdown-menu shadow-sm border-0" aria-labelledby="dropdownUser1">
+        <li><a class="dropdown-item text-danger fw-medium" href="#" (click)="logout($event)">Sign out</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Main Content Area -->
+  <div class="flex-grow-1 d-flex flex-column bg-light" style="min-height: 100vh; overflow-x: hidden;">
+    <!-- Header -->
+    <header class="top-navbar p-3 px-4 d-flex justify-content-between align-items-center bg-white shadow-sm" style="height: 72px;">
+      
+      <!-- Breadcrumb / Context Title (Optional) -->
+      <div class="text-muted fw-medium small">
+        Workspace / <span class="text-dark">Overview</span>
+      </div>
+
+      <!-- Notifications Dropdown -->
+      <div class="dropdown me-2">
+        <a href="#" class="text-dark text-decoration-none position-relative d-flex align-items-center justify-content-center rounded-circle border" style="width: 40px; height: 40px; background: #fafafa;" id="dropdownNotification" data-bs-toggle="dropdown" aria-expanded="false" (click)="markNotificationsRead()">
+          <i class="bi bi-bell"></i>
+          <span *ngIf="notificationService.unreadCount() > 0" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger border border-white" style="font-size: 0.65em;">
+            {{ notificationService.unreadCount() }}
+          </span>
+        </a>
+        <ul class="dropdown-menu dropdown-menu-end shadow-lg border-0 mt-2" aria-labelledby="dropdownNotification" style="min-width: 320px; max-height: 400px; overflow-y: auto;">
+          <li>
+            <h6 class="dropdown-header fw-bold text-dark px-3 py-2 border-bottom">Notifications</h6>
+          </li>
+          <li *ngIf="notificationService.notifications().length === 0">
+            <span class="dropdown-item text-muted py-3 text-center small">No notifications</span>
+          </li>
+          <li *ngFor="let notif of notificationService.notifications()">
+            <a class="dropdown-item py-2 px-3 border-bottom" href="#" [ngClass]="{'bg-light': !notif.read}">
+              <div class="d-flex justify-content-between align-items-start">
+                <small class="mb-1 text-wrap text-dark" [class.fw-bold]="!notif.read">{{ notif.message }}</small>
+              </div>
+              <small class="text-muted" style="font-size: 0.7rem;">{{ notif.createdAt | date:'short' }}</small>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </header>
+
+    <!-- Page Content -->
+    <main class="p-4 flex-grow-1" style="max-width: 1400px; margin: 0 auto; width: 100%;">
+      <router-outlet></router-outlet>
+    </main>
+  </div>
+</div>

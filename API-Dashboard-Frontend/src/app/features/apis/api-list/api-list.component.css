@@ -1,0 +1,12 @@
+.form-check-input:checked {
+  background-color: var(--accent-primary);
+  border-color: var(--accent-primary);
+}
+
+.dropdown-item:hover {
+  background-color: var(--bg-light);
+}
+
+.table > tbody > tr:hover td {
+  background-color: var(--bg-light);
+}

@@ -1,0 +1,37 @@
+<div class="container d-flex align-items-center justify-content-center min-vh-100">
+  <div class="glass-card p-5" style="width: 100%; max-width: 400px;">
+    <div class="text-center mb-4">
+      <div class="d-inline-flex align-items-center justify-content-center rounded-circle bg-light mb-3" style="width: 48px; height: 48px;">
+        <i class="bi bi-activity fs-4 text-dark"></i>
+      </div>
+      <h3 class="fw-bold mb-1">API Dashboard</h3>
+      <p class="text-muted small">Sign in to monitor your services</p>
+    </div>
+
+    <div *ngIf="errorMessage" class="alert alert-danger" role="alert">
+      {{ errorMessage }}
+    </div>
+
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+      <div class="mb-3">
+        <label for="email" class="form-label">Email address</label>
+        <input type="email" class="form-control" id="email" formControlName="email" placeholder="name@example.com">
+      </div>
+      <div class="mb-4">
+        <div class="d-flex justify-content-between">
+          <label for="password" class="form-label">Password</label>
+          <a href="#" class="text-muted small text-decoration-none">Forgot password?</a>
+        </div>
+        <input type="password" class="form-control" id="password" formControlName="password" placeholder="••••••••">
+      </div>
+      <button type="submit" class="btn btn-primary w-100 py-2" [disabled]="loginForm.invalid || isLoading">
+        <span *ngIf="isLoading" class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+        Sign In
+      </button>
+    </form>
+
+    <div class="text-center mt-4">
+      <p class="text-muted small mb-0">Don't have an account? <a routerLink="/register" class="text-dark fw-medium text-decoration-none">Sign up</a></p>
+    </div>
+  </div>
+</div>

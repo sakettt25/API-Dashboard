@@ -1,0 +1,24 @@
+.sidebar .nav-link {
+  border-radius: var(--radius-md);
+  transition: all 0.2s ease;
+  color: var(--text-muted);
+}
+
+.sidebar .nav-link:hover {
+  background-color: var(--bg-light);
+  color: var(--text-main);
+}
+
+.sidebar .nav-link.active {
+  background-color: #f1f5f9; /* Soft slate-100 */
+  color: var(--text-main);
+  font-weight: 600 !important;
+}
+
+.sidebar .nav-link i {
+  transition: color 0.2s ease;
+}
+
+.sidebar .nav-link.active i {
+  color: var(--text-main);
+}

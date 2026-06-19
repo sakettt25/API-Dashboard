@@ -1,0 +1,78 @@
+<div class="container-fluid p-0">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+      <h2 class="text-dark fw-bold m-0">Monitors</h2>
+      <p class="text-muted small mb-0">Manage and configure your API checks.</p>
+    </div>
+    <a routerLink="/apis/new" class="btn btn-primary d-flex align-items-center fw-medium px-4">
+      <i class="bi bi-plus-lg me-2"></i> Add Monitor
+    </a>
+  </div>
+  
+  <div class="glass-card overflow-hidden">
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0">
+        <thead>
+          <tr>
+            <th class="py-3 px-4" style="width: 15%">Status</th>
+            <th class="py-3 px-4" style="width: 25%">Name</th>
+            <th class="py-3 px-4" style="width: 30%">Endpoint</th>
+            <th class="py-3 px-4" style="width: 10%">Interval</th>
+            <th class="py-3 px-4" style="width: 10%">Active</th>
+            <th class="py-3 px-4 text-end" style="width: 10%"></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let api of apis">
+            <td class="py-3 px-4">
+              <span class="badge rounded-pill px-3 py-1" [ngClass]="{'bg-success': api.currentStatus === 'UP', 'bg-danger': api.currentStatus === 'DOWN', 'bg-secondary': api.currentStatus === 'UNKNOWN'}">
+                <i class="bi me-1" [ngClass]="{'bi-check-circle-fill': api.currentStatus === 'UP', 'bi-x-circle-fill': api.currentStatus === 'DOWN', 'bi-question-circle-fill': api.currentStatus === 'UNKNOWN'}"></i>
+                {{ api.currentStatus }}
+              </span>
+            </td>
+            <td class="py-3 px-4 text-dark fw-medium">{{ api.name }}</td>
+            <td class="py-3 px-4 text-muted">
+              <div class="d-flex align-items-center font-monospace small">
+                <span class="badge bg-secondary me-2 px-2 py-1">{{ api.method }}</span>
+                <span class="text-truncate" style="max-width: 250px;" [title]="api.url">{{ api.url }}</span>
+              </div>
+            </td>
+            <td class="py-3 px-4 text-muted fw-medium">{{ api.intervalMinutes }}m</td>
+            <td class="py-3 px-4">
+              <div class="form-check form-switch m-0">
+                <input class="form-check-input border-secondary" type="checkbox" role="switch" [checked]="api.active" (change)="toggleActive(api)" style="cursor: pointer;">
+              </div>
+            </td>
+            <td class="py-3 px-4 text-end">
+              <div class="d-flex justify-content-end gap-2">
+                <a [routerLink]="['/apis', api.id]" class="btn btn-sm btn-light border d-flex align-items-center justify-content-center text-muted" style="width: 32px; height: 32px;" title="View Details">
+                  <i class="bi bi-graph-up"></i>
+                </a>
+                <a [routerLink]="['/apis', api.id, 'edit']" class="btn btn-sm btn-light border d-flex align-items-center justify-content-center text-muted" style="width: 32px; height: 32px;" title="Edit">
+                  <i class="bi bi-pencil"></i>
+                </a>
+                <button class="btn btn-sm btn-light border d-flex align-items-center justify-content-center text-danger" style="width: 32px; height: 32px;" title="Delete" (click)="deleteApi(api.id)">
+                  <i class="bi bi-trash"></i>
+                </button>
+              </div>
+            </td>
+          </tr>
+          <tr *ngIf="apis.length === 0 && !isLoading">
+            <td colspan="6" class="text-center py-5">
+              <div class="text-muted mb-3"><i class="bi bi-inbox fs-1"></i></div>
+              <p class="text-muted fw-medium mb-1">No monitors found</p>
+              <a routerLink="/apis/new" class="text-dark fw-medium text-decoration-none border-bottom border-dark">Create your first monitor</a>
+            </td>
+          </tr>
+          <tr *ngIf="isLoading">
+            <td colspan="6" class="text-center py-5">
+              <div class="spinner-border text-dark" role="status">
+                <span class="visually-hidden">Loading...</span>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

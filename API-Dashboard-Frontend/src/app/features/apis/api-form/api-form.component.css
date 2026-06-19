@@ -1,0 +1,4 @@
+/* Form specific styles */
+.input-group-text {
+  border-color: var(--border-color);
+}
